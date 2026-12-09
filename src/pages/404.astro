@@ -2,16 +2,25 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base lang="en" title="404 — Open circuit" description="This page isn't on the drawing.">
-  <main class="sheet open-circuit">
-    <p class="label">Fault 404 · Open circuit</p>
-    <h1 class="statement">Nothing is connected here.</h1>
-    <p class="intro">The wire to this page was cut, or it never existed. <a href="/">Back to the drawing</a> · <a href="/ar/" lang="ar">العودة إلى اللوحة</a></p>
+<Base lang="en" title="404 — Connection refused" description="This page isn't wired to anything.">
+  <main class="nf wrap">
+    <p class="mono"><span class="accent">ERR 404</span> · ECONNREFUSED</p>
+    <h1 class="nf__title">Nothing is connected here.</h1>
+    <pre class="nf__log mono">GET {"{path}"} → 404 Not Found
+retrying…  failed
+retrying…  failed
+suggestion: go back to the engine</pre>
+    <p class="nf__links"><a class="btn" href="/">Back home</a> <a class="btn" href="/ar/" lang="ar">الصفحة الرئيسية</a></p>
   </main>
 </Base>
 
 <style>
-  .open-circuit { padding: var(--s-10) var(--s-5); min-height: 70vh; }
-  .open-circuit .label { margin-bottom: var(--s-4); }
-  .open-circuit .intro { margin-top: var(--s-6); }
+  .nf { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: var(--s-6); }
+  .nf__title { font-family: var(--font-display); font-size: var(--fs-mega); line-height: 0.9; letter-spacing: -0.05em; max-width: 12ch; }
+  .nf__log { color: var(--fg-2); margin: 0; }
+  .nf__links { display: flex; gap: var(--s-3); flex-wrap: wrap; }
 </style>
+<script>
+  const pre = document.querySelector(".nf__log");
+  if (pre) pre.textContent = pre.textContent!.replace("{path}", location.pathname);
+</script>

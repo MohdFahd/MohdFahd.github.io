@@ -35,6 +35,7 @@ export type Component = {
   year: string;
   kind: "work" | "product" | "tool" | "early";
   url?: string;
+  visual?: "workflow" | "chat" | "pdf" | "tryon" | "code" | "ledger";
 };
 
 export const components: Component[] = [
@@ -48,6 +49,7 @@ export const components: Component[] = [
     stack: ["TypeScript", "React", "GraphQL", "Node.js"],
     year: "2024–",
     kind: "work",
+    visual: "workflow",
     url: "https://fastn.ai",
   },
   {
@@ -60,6 +62,7 @@ export const components: Component[] = [
     stack: ["NestJS", "Next.js", "PostgreSQL", "MCP", "OpenAI"],
     year: "2026",
     kind: "product",
+    visual: "chat",
   },
   {
     ref: "U3",
@@ -71,6 +74,7 @@ export const components: Component[] = [
     stack: ["Next.js 14", "TypeScript", "pdf-lib"],
     year: "2026",
     kind: "tool",
+    visual: "pdf",
   },
   {
     ref: "U4",
@@ -83,6 +87,7 @@ export const components: Component[] = [
     stack: ["TypeScript"],
     year: "2026",
     kind: "product",
+    visual: "ledger",
   },
   {
     ref: "U5",
@@ -94,6 +99,7 @@ export const components: Component[] = [
     stack: ["React", "Express", "Gemini"],
     year: "2026",
     kind: "product",
+    visual: "tryon",
   },
   {
     ref: "U6",
@@ -105,6 +111,7 @@ export const components: Component[] = [
     stack: ["TypeScript", "React", "Karate"],
     year: "2024",
     kind: "tool",
+    visual: "code",
     url: "https://github.com/MohdFahd/cURL2KarateConvertor",
   },
   {
@@ -131,6 +138,39 @@ export const components: Component[] = [
     kind: "early",
     url: "https://github.com/MohdFahd/Anon-Shop-php",
   },
+];
+
+components.push(
+  {
+    ref: "U9",
+    name: { en: "iPhone 15 Pro in 3D", ar: "آيفون 15 برو ثلاثي الأبعاد" },
+    summary: { en: "Product page clone with a rotating 3D model.", ar: "نسخة من صفحة المنتج مع نموذج ثلاثي الأبعاد يدور." },
+    stack: ["React", "Three.js", "GSAP"],
+    year: "2024",
+    kind: "early",
+    url: "https://iphone15pr-clone.netlify.app/",
+  },
+  {
+    ref: "U10",
+    name: { en: "Yemen Living", ar: "Yemen Living" },
+    summary: { en: "Landing page for the YemenLiving mobile app.", ar: "صفحة تعريفية لتطبيق YemenLiving." },
+    stack: ["Vue"],
+    year: "2024",
+    kind: "early",
+    url: "https://yemen-living.netlify.app/",
+  },
+);
+
+export const stats = [
+  { value: 2024, suffix: "", label: { en: "joined fastn.ai", ar: "انضممت إلى fastn.ai" } },
+  { value: 50, suffix: "+", label: { en: "public repositories", ar: "مستودعاً عاماً" } },
+  { value: 12, suffix: "", label: { en: "PDF tools, 10 in-browser", ar: "أداة PDF، 10 داخل المتصفح" } },
+  { value: 2, suffix: "", label: { en: "languages I ship in", ar: "لغتان أبني بهما" } },
+];
+
+export const stack = [
+  "TypeScript", "React", "Next.js", "Node.js", "NestJS", "GraphQL", "PostgreSQL", "MongoDB",
+  "Vue", "Nuxt", "Laravel", "Playwright", "Karate", "Docker", "Tailwind", "MCP",
 ];
 
 export type Revision = {

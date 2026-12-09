@@ -1,0 +1,232 @@
+---
+import { person, components, revisions, notes, stats, stack, type Lang } from "../data/profile";
+import { ui } from "../i18n";
+import ProjectVisual from "./ProjectVisual.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const ar = lang === "ar";
+const featured = components.filter((c) => c.visual);
+const archive = components.filter((c) => !c.visual);
+const [first, ...rest] = person.name[lang].split(" ");
+const lastName = rest.join(" ");
+
+const terminalData = {
+  lang,
+  name: person.name.en,
+  email: person.email,
+  links: person.links,
+  projects: components.map((c) => ({ ref: c.ref, name: c.name.en, year: c.year, stack: c.stack, url: c.url })),
+  experience: revisions.map((r) => ({ period: r.period, role: r.role.en, org: r.org })),
+  stack,
+};
+---
+
+<a class="skip" href="#main">{t.skip}</a>
+
+<div class="preloader" aria-hidden="true">
+  <div class="preloader__term">
+    <p><span class="p">$</span> ssh moh'd@sanaa</p>
+    <p>connecting to github.com/MohdFahd <span class="ok">ok</span></p>
+    <p>loading projects [{components.length}] <span class="ok">ok</span></p>
+    <p>starting integration engine <span class="ok">ok</span></p>
+  </div>
+  <div class="preloader__count"><span data-count>0</span>%</div>
+</div>
+
+<header class="nav" data-nav>
+  <a class="nav__logo" href={ar ? "/ar/" : "/"} aria-label={person.name[lang]} data-magnetic>
+    <span>MFS</span><i></i>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#work" data-scramble>{t.nav.work}</a>
+    <a href="#about" data-scramble>{t.nav.about}</a>
+    <a href="#experience" data-scramble>{t.nav.experience}</a>
+    <a href="#terminal" data-scramble>{t.nav.terminal}</a>
+  </nav>
+  <div class="nav__end">
+    <a class="nav__lang" href={t.other.href} hreflang={ar ? "en" : "ar"} lang={ar ? "en" : "ar"}>{t.other.label}</a>
+    <a class="btn btn--sm" href="#contact" data-magnetic>{t.nav.contact}</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ───────── HERO ───────── -->
+  <section class="hero" aria-labelledby="hero-name">
+    <canvas class="hero__net" data-network aria-hidden="true"></canvas>
+    <div class="hero__fade" aria-hidden="true"></div>
+
+    <div class="hero__inner wrap">
+      <p class="hero__meta mono" data-hero-fade>
+        <span class="dot dot--ok"></span>{t.available}
+        <span class="hero__sep">/</span>{person.location[lang]}
+        <span class="hero__sep">/</span><time data-clock dir="ltr">--:--</time>
+      </p>
+
+      <h1 id="hero-name" class="hero__name" data-split={ar ? "words" : "chars"}>
+        <span class="line"><span class="line__in">{first}</span></span>
+        <span class="line line--indent"><span class="line__in">{lastName}<span class="accent">.</span></span></span>
+      </h1>
+
+      <div class="hero__bottom">
+        <p class="hero__role mono" data-hero-fade>
+          <span class="accent">&gt;</span> <span data-roles={JSON.stringify(t.roles)}>{t.roles[0]}</span><span class="caret"></span>
+        </p>
+        <p class="hero__lead" data-hero-fade>{person.statement[lang]}</p>
+      </div>
+    </div>
+
+    <a class="hero__scroll mono" href="#about" data-hero-fade>
+      <span>{t.scroll}</span><i></i>
+    </a>
+  </section>
+
+  <!-- ───────── MARQUEE ───────── -->
+  <section class="marquee" aria-label="Stack">
+    <div class="marquee__row" data-marquee="1" dir="ltr">
+      <div class="marquee__track">
+        {[...stack, ...stack].map((s) => <span class="marquee__item">{s}<i>✦</i></span>)}
+      </div>
+    </div>
+    <div class="marquee__row marquee__row--outline" data-marquee="-1" dir="ltr">
+      <div class="marquee__track">
+        {[...stack.slice().reverse(), ...stack.slice().reverse()].map((s) => <span class="marquee__item">{s}<i>/</i></span>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── ABOUT ───────── -->
+  <section id="about" class="about wrap">
+    <p class="label mono" data-reveal><span class="accent">01</span> — {t.aboutLabel}</p>
+    <p class="about__text" data-words>{person.intro[lang]}</p>
+
+    <dl class="stats">
+      {stats.map((s) => (
+        <div class="stat" data-reveal>
+          <dt class="stat__label mono">{s.label[lang]}</dt>
+          <dd class="stat__value"><span data-counter={s.value}>{s.value}</span>{s.suffix}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- ───────── WORK ───────── -->
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="work__pin" data-work-pin>
+      <div class="work__head wrap">
+        <p class="label mono"><span class="accent">02</span> — {t.workLabel}</p>
+        <h2 id="work-title" class="h2">{t.workTitle}</h2>
+        <div class="work__progress" aria-hidden="true"><span data-work-progress></span></div>
+      </div>
+
+      <div class="work__track" data-work-track>
+        {featured.map((c, i) => (
+          <article class="project spot" data-cursor="View">
+            <div class="project__visual">
+              <ProjectVisual kind={c.visual!} title={`${c.name.en.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} />
+            </div>
+            <div class="project__info">
+              <p class="project__num mono"><span class="accent">{String(i + 1).padStart(2, "0")}</span> / {String(featured.length).padStart(2, "0")} · <span dir="ltr">{c.year}</span></p>
+              <h3 class="project__name">
+                {c.url ? <a href={c.url} target="_blank" rel="noopener">{c.name[lang]}<span class="arrow">↗</span></a> : c.name[lang]}
+              </h3>
+              <p class="project__summary">{c.summary[lang]}</p>
+              <ul class="chips" dir="ltr">{c.stack.map((s) => <li>{s}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="archive wrap">
+      <p class="label mono" data-reveal>{t.moreLabel}</p>
+      <ul class="archive__list">
+        {archive.map((c) => (
+          <li class="archive__item" data-reveal>
+            <a href={c.url} target="_blank" rel="noopener" data-cursor="Open">
+              <span class="archive__year mono" dir="ltr">{c.year}</span>
+              <span class="archive__name">{c.name[lang]}</span>
+              <span class="archive__stack mono" dir="ltr">{c.stack.join(" · ")}</span>
+              <span class="archive__arrow">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────── EXPERIENCE ───────── -->
+  <section id="experience" class="exp wrap">
+    <div class="exp__side">
+      <p class="label mono" data-reveal><span class="accent">03</span> — {t.experienceLabel}</p>
+      <h2 class="h2" data-reveal>{t.experienceTitle}</h2>
+    </div>
+    <ol class="timeline" data-timeline>
+      <span class="timeline__wire" aria-hidden="true"><span data-timeline-fill></span></span>
+      {revisions.map((r, i) => (
+        <li class={`tl ${i === 0 ? "tl--now" : ""}`} data-reveal>
+          <span class="tl__node" aria-hidden="true"></span>
+          <p class="tl__period mono" dir="ltr">{r.period}</p>
+          <h3 class="tl__role">{r.role[lang]} <span class="tl__org">@ {r.org}</span></h3>
+          <p class="tl__notes">{r.notes[lang]}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="edu" data-reveal>
+      <p class="label mono">{t.educationLabel}</p>
+      <ul>{notes.map((n) => <li>{n[lang]}</li>)}</ul>
+    </div>
+  </section>
+
+  <!-- ───────── TERMINAL ───────── -->
+  <section id="terminal" class="term-sec wrap">
+    <p class="label mono" data-reveal><span class="accent">04</span> — {t.terminalLabel}</p>
+    <h2 class="h2" data-reveal>{t.terminalTitle}</h2>
+    <p class="term-sec__hint" data-reveal>{t.terminalHint}</p>
+
+    <div class="term spot" data-terminal dir="ltr" data-reveal>
+      <div class="term__bar"><span class="mono">guest@mohd.dev: ~</span><span class="mono term__size">80×24</span></div>
+      <div class="term__out" data-term-out role="log" aria-live="polite"></div>
+      <form class="term__line" data-term-form>
+        <label class="mono" for="term-input"><span class="ok">guest</span>@mohd <span class="accent">~</span> $</label>
+        <input id="term-input" class="mono" data-term-input autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
+      </form>
+      <script type="application/json" data-term-data set:html={JSON.stringify(terminalData)} />
+    </div>
+  </section>
+
+  <!-- ───────── CONTACT ───────── -->
+  <section id="contact" class="contact wrap">
+    <p class="label mono" data-reveal><span class="accent">05</span> — {t.contactLabel}</p>
+    <h2 class="contact__title" data-split="words">{t.contactTitle}</h2>
+    <div class="contact__mail" data-reveal>
+      <a class="contact__email" href={`mailto:${person.email}`} data-magnetic data-cursor="Write" dir="ltr">{person.email}</a>
+      <button class="btn" type="button" data-copy={person.email} data-label-copied={t.copied}>{t.copy}</button>
+    </div>
+    <ul class="contact__links mono" data-reveal>
+      <li><a href={person.links.github} target="_blank" rel="me noopener" data-magnetic>GitHub ↗</a></li>
+      <li><a href={person.links.linkedin} target="_blank" rel="me noopener" data-magnetic>LinkedIn ↗</a></li>
+      <li><a href={person.links.telegram} target="_blank" rel="me noopener" data-magnetic>Telegram ↗</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <p class="footer__big" aria-hidden="true">{ar ? "محمد السلمي" : "Moh'd Al-Sulami"}</p>
+  <div class="footer__row mono">
+    <span>© 2026</span>
+    <span>{t.localTime} <time data-clock dir="ltr">--:--</time></span>
+    <span class="footer__built">{t.builtWith}</span>
+    <a href="#main">↑ Top</a>
+  </div>
+</footer>
+
+<script>
+  import "../scripts/motion";
+  import "../scripts/network";
+  import "../scripts/terminal";
+</script>
