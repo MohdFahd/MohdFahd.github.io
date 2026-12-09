@@ -1,0 +1,79 @@
+/* Design tokens v1 — mirrors design/tokens.md. Change both together. */
+
+:root {
+  /* Type */
+  --font-sans: "Schibsted Grotesk", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --step--1: 0.8rem;
+  --step-0: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-1: clamp(1.3rem, 1.2rem + 0.5vw, 1.42rem);
+  --step-2: clamp(1.6rem, 1.4rem + 1vw, 1.9rem);
+  --step-3: clamp(2rem, 1.6rem + 2vw, 2.5rem);
+  --step-4: clamp(2.5rem, 2rem + 3vw, 3.4rem);
+  --step-5: clamp(3.5rem, 9vw, 8rem);
+
+  --leading-body: 1.55;
+  --leading-tight: 1;
+  --tracking-display: -0.03em;
+  --tracking-label: 0.06em;
+  --measure: 64ch;
+
+  /* Colour — light "drafting paper" */
+  --paper: #f1efe8;
+  --ink: #1b1c1e;
+  --muted: #7d7a72;
+  --grid: rgb(27 28 30 / 0.06);
+  --signal: #e2471f;
+
+  /* Space (8px base) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --s-9: 96px; --s-10: 128px; --s-11: 192px;
+  --drafting-grid: 24px;
+
+  /* Grid */
+  --cols: 4;
+  --gutter: 16px;
+  --margin: 20px;
+
+  /* Lines */
+  --wire: 1px;
+  --wire-strong: 2px;
+  --junction: 5px;
+
+  /* Motion */
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-signal: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --dur-fast: 160ms;
+  --dur-slow: 900ms;
+
+  /* Radius */
+  --radius: 0;
+
+  color-scheme: light dark;
+}
+
+@media (min-width: 640px) {
+  :root { --cols: 8; --gutter: 24px; --margin: 5vw; }
+}
+@media (min-width: 1024px) {
+  :root { --cols: 12; --gutter: 24px; --margin: 6vw; }
+}
+
+/* Night print */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151614; --ink: #e7e4db; --muted: #8c897f;
+    --grid: rgb(231 228 219 / 0.07); --signal: #f0603a;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #151614; --ink: #e7e4db; --muted: #8c897f;
+  --grid: rgb(231 228 219 / 0.07); --signal: #f0603a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-slow: 0ms; }
+}
