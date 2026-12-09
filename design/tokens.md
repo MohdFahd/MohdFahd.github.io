@@ -12,7 +12,7 @@ Source of truth for every visual value. Mirrored in `styles/tokens.css`. A value
 Why: Schibsted is a newspaper grotesk — sturdy, slightly condensed, not on every template. Plex Mono reads like the annotations on a technical drawing. Plex Sans Arabic shares the Plex family's construction, so mono labels and Arabic text feel related. All three are free (OFL) and self-hostable.
 
 - Scale ratio **1.333** (perfect fourth), fluid with `clamp()`.
-- Sizes: `--step--1` 0.8rem · `--step-0` 1.0625rem (17px) → 1.1875rem · `--step-1` 1.42rem · `--step-2` 1.9rem · `--step-3` 2.5rem · `--step-4` 3.4rem · `--step-5` clamp(3.5rem, 9vw, 8rem)
+- Sizes: `--step--1` 0.8rem · `--step-0` 1.0625rem (17px) → 1.1875rem · `--step-1` 1.42rem · `--step-2` 1.9rem · `--step-3` 2.5rem · `--step-4` 3.4rem · `--step-5` clamp(3rem, 9vw, 8rem)
 - Body line-height 1.55; headings 1.0; display tracking −0.03em.
 - Labels: Plex Mono, `--step--1`, uppercase, letter-spacing +0.06em.
 - Measure: 64ch.

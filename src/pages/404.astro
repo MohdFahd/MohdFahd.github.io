@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base lang="en" title="404 — Open circuit" description="This page isn't on the drawing.">
+  <main class="sheet open-circuit">
+    <p class="label">Fault 404 · Open circuit</p>
+    <h1 class="statement">Nothing is connected here.</h1>
+    <p class="intro">The wire to this page was cut, or it never existed. <a href="/">Back to the drawing</a> · <a href="/ar/" lang="ar">العودة إلى اللوحة</a></p>
+  </main>
+</Base>
+
+<style>
+  .open-circuit { padding: var(--s-10) var(--s-5); min-height: 70vh; }
+  .open-circuit .label { margin-bottom: var(--s-4); }
+  .open-circuit .intro { margin-top: var(--s-6); }
+</style>

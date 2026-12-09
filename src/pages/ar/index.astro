@@ -1,0 +1,13 @@
+---
+import Base from "../../layouts/Base.astro";
+import Sheet from "../../components/Sheet.astro";
+import { person } from "../../data/profile";
+---
+
+<Base
+  lang="ar"
+  title={`${person.name.ar} — ${person.role.ar}`}
+  description={`${person.role.ar} في ${person.location.ar}. ${person.statement.ar}`}
+>
+  <Sheet lang="ar" />
+</Base>
