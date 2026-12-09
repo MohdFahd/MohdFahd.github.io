@@ -9,19 +9,27 @@ import "@fontsource/ibm-plex-sans-arabic/700.css";
 import "../../styles/tokens.css";
 import "../styles/global.css";
 import { person, type Lang } from "../data/profile";
+// hero name is the LCP element: preload its face so it doesn't swap in late
+import heroFontEn from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
+import heroFontAr from "@fontsource-variable/reem-kufi/files/reem-kufi-arabic-wght-normal.woff2?url";
 
 interface Props {
   lang: Lang;
   title: string;
   description: string;
+  noindex?: boolean;
 }
-const { lang, title, description } = Astro.props;
+const { lang, title, description, noindex = false } = Astro.props;
 const dir = lang === "ar" ? "rtl" : "ltr";
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// base-aware so public/ assets keep resolving if a GitHub Pages base path is set
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const ogImage = new URL(`${base}og.png`, Astro.site);
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: person.name.en,
+  url: new URL(base, Astro.site).href,
   jobTitle: person.role.en,
   address: { "@type": "PostalAddress", addressLocality: "Sana'a", addressCountry: "YE" },
   sameAs: [person.links.github, person.links.linkedin],
@@ -35,15 +43,23 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="alternate" hreflang="en" href={new URL("/", Astro.site)} />
     <link rel="alternate" hreflang="ar" href={new URL("/ar/", Astro.site)} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={lang === "ar" ? heroFontAr : heroFontEn} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <meta name="theme-color" content="#0a0a0b" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="profile" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === "ar" ? "ar_AR" : "en_US"} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${person.name.en} — ${person.role.en}`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>document.documentElement.classList.replace("no-js", "js");</script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

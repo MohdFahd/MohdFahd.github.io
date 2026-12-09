@@ -53,7 +53,7 @@ const terminalData = {
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <!-- ───────── HERO ───────── -->
   <section class="hero" aria-labelledby="hero-name">
     <canvas class="hero__net" data-network aria-hidden="true"></canvas>
@@ -91,7 +91,7 @@ const terminalData = {
         {[...stack, ...stack].map((s) => <span class="marquee__item">{s}<i>✦</i></span>)}
       </div>
     </div>
-    <div class="marquee__row marquee__row--outline" data-marquee="-1" dir="ltr">
+    <div class="marquee__row marquee__row--outline" data-marquee="-1" dir="ltr" aria-hidden="true">
       <div class="marquee__track">
         {[...stack.slice().reverse(), ...stack.slice().reverse()].map((s) => <span class="marquee__item">{s}<i>/</i></span>)}
       </div>
@@ -99,7 +99,7 @@ const terminalData = {
   </section>
 
   <!-- ───────── ABOUT ───────── -->
-  <section id="about" class="about wrap">
+  <section tabindex="-1" id="about" class="about wrap">
     <p class="label mono" data-reveal><span class="accent">01</span> — {t.aboutLabel}</p>
     <p class="about__text" data-words>{person.intro[lang]}</p>
 
@@ -114,7 +114,7 @@ const terminalData = {
   </section>
 
   <!-- ───────── WORK ───────── -->
-  <section id="work" class="work" aria-labelledby="work-title">
+  <section tabindex="-1" id="work" class="work" aria-labelledby="work-title">
     <div class="work__pin" data-work-pin>
       <div class="work__head wrap">
         <p class="label mono"><span class="accent">02</span> — {t.workLabel}</p>
@@ -159,7 +159,7 @@ const terminalData = {
   </section>
 
   <!-- ───────── EXPERIENCE ───────── -->
-  <section id="experience" class="exp wrap">
+  <section tabindex="-1" id="experience" class="exp wrap">
     <div class="exp__side">
       <p class="label mono" data-reveal><span class="accent">03</span> — {t.experienceLabel}</p>
       <h2 class="h2" data-reveal>{t.experienceTitle}</h2>
@@ -183,7 +183,7 @@ const terminalData = {
   </section>
 
   <!-- ───────── TERMINAL ───────── -->
-  <section id="terminal" class="term-sec wrap">
+  <section tabindex="-1" id="terminal" class="term-sec wrap">
     <p class="label mono" data-reveal><span class="accent">04</span> — {t.terminalLabel}</p>
     <h2 class="h2" data-reveal>{t.terminalTitle}</h2>
     <p class="term-sec__hint" data-reveal>{t.terminalHint}</p>
@@ -200,11 +200,11 @@ const terminalData = {
   </section>
 
   <!-- ───────── CONTACT ───────── -->
-  <section id="contact" class="contact wrap">
+  <section tabindex="-1" id="contact" class="contact wrap">
     <p class="label mono" data-reveal><span class="accent">05</span> — {t.contactLabel}</p>
     <h2 class="contact__title" data-split="words">{t.contactTitle}</h2>
     <div class="contact__mail" data-reveal>
-      <a class="contact__email" href={`mailto:${person.email}`} data-magnetic data-cursor="Write" dir="ltr">{person.email}</a>
+      <a class="contact__email" href={`mailto:${person.email}`} data-magnetic data-cursor="Write" dir="ltr">{person.email.split("@")[0]}@<wbr />{person.email.split("@")[1]}</a>
       <button class="btn" type="button" data-copy={person.email} data-label-copied={t.copied}>{t.copy}</button>
     </div>
     <ul class="contact__links mono" data-reveal>

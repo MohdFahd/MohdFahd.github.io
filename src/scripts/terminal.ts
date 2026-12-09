@@ -103,10 +103,10 @@ function init(root: HTMLElement) {
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowUp") { e.preventDefault(); hIdx = Math.max(0, hIdx - 1); input.value = history[hIdx] ?? ""; }
     if (e.key === "ArrowDown") { e.preventDefault(); hIdx = Math.min(history.length, hIdx + 1); input.value = history[hIdx] ?? ""; }
-    if (e.key === "Tab") {
-      e.preventDefault();
-      const m = Object.keys(cmds).find((k) => k.startsWith(input.value));
-      if (m) input.value = m;
+    // Tab completes a partial command; otherwise it must move focus on (no keyboard trap).
+    if (e.key === "Tab" && !e.shiftKey && input.value) {
+      const m = Object.keys(cmds).find((k) => k.startsWith(input.value.toLowerCase()) && k !== input.value);
+      if (m) { e.preventDefault(); input.value = m; }
     }
   });
   root.addEventListener("click", (e) => { if (!(e.target as HTMLElement).closest("a")) input.focus({ preventScroll: true }); });
@@ -115,6 +115,7 @@ function init(root: HTMLElement) {
   let greeted = false;
   new IntersectionObserver(([e], io) => {
     if (!e.isIntersecting || greeted) return;
+    if (document.activeElement === input) { greeted = true; io.disconnect(); return; } // don't type over the visitor
     greeted = true; io.disconnect();
     print(`Welcome. This terminal is real — type a command.`, "t-dim");
     const demo = "help";

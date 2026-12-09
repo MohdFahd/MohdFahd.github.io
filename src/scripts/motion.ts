@@ -119,7 +119,9 @@ function run() {
   });
   $$("[data-scramble]").forEach((a) => {
     const text = a.textContent || "";
-    a.addEventListener("mouseenter", () => gsap.to(a, { duration: 0.5, scrambleText: { text, chars: "upperCase", speed: 1 } }));
+    const scramble = () => gsap.to(a, { duration: 0.5, scrambleText: { text, chars: "upperCase", speed: 1 } });
+    a.addEventListener("mouseenter", scramble);
+    a.addEventListener("focus", scramble);
   });
 
   /* ───────── hero parallax out ───────── */
@@ -169,8 +171,9 @@ function run() {
 
   /* ───────── generic reveals ───────── */
   $$("[data-reveal]").forEach((el) => {
+    // opacity, not autoAlpha: visibility:hidden would drop unrevealed links/inputs from the tab order
     gsap.from(el, {
-      y: 40, autoAlpha: 0, duration: 1.1, ease: "expo.out",
+      y: 40, opacity: 0, duration: 1.1, ease: "expo.out",
       scrollTrigger: { trigger: el, start: "top 90%", once: true },
     });
   });
@@ -204,10 +207,23 @@ function run() {
         scrollTrigger: { trigger: p, containerAnimation: tween, start: rtl ? "right 0%" : "left 100%", end: rtl ? "right 60%" : "left 40%", scrub: true, horizontal: true },
       });
     });
+    // keyboard: tabbing to an off-screen project scrolls the page to the point where it's in view,
+    // instead of letting the browser scroll the overflow:hidden pin sideways
+    const projects = $$(".project", track);
+    const onFocus = (e: FocusEvent) => {
+      const p = (e.target as Element).closest(".project");
+      pin.scrollLeft = 0;
+      const st = tween.scrollTrigger;
+      if (!p || !st) return;
+      const k = projects.length > 1 ? projects.indexOf(p as HTMLElement) / (projects.length - 1) : 0;
+      lenis.scrollTo(st.start + (st.end - st.start) * k, { immediate: true });
+    };
+    track.addEventListener("focusin", onFocus);
+    return () => track.removeEventListener("focusin", onFocus);
   });
   mm.add("(max-width: 999px)", () => {
     $$(".project").forEach((p) =>
-      gsap.from(p, { y: 60, autoAlpha: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: p, start: "top 88%", once: true } }),
+      gsap.from(p, { y: 60, opacity: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: p, start: "top 88%", once: true } }),
     );
   });
 
