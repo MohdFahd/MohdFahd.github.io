@@ -1,5 +1,5 @@
 ---
-import { person, components, revisions, notes, stats, stack, type Lang } from "../data/profile";
+import { person, components, revisions, notes, stats, stack, documents, type Lang } from "../data/profile";
 import { ui } from "../i18n";
 import ProjectVisual from "./ProjectVisual.astro";
 
@@ -19,6 +19,7 @@ const terminalData = {
   name: person.name[lang],
   email: person.email,
   links: person.links,
+  documents: { cv: documents.cv, letter: documents.letter },
   projects: components.map((c) => ({ ref: c.ref, name: c.name[lang], year: c.year, stack: c.stack, url: c.url })),
   experience: revisions.map((r) => ({ period: r.period, role: r.role[lang], org: r.org })),
   stack,
@@ -45,6 +46,7 @@ const terminalData = {
     <a href="#about" data-scramble>{t.nav.about}</a>
     <a href="#experience" data-scramble>{t.nav.experience}</a>
     <a href="#terminal" data-scramble>{t.nav.terminal}</a>
+    <a href="#cv" data-scramble>{t.nav.cv}</a>
   </nav>
   <div class="nav__end">
     <a class="nav__lang" href={t.other.href} hreflang={ar ? "en" : "ar"} lang={ar ? "en" : "ar"}>{t.other.label}</a>
@@ -106,7 +108,7 @@ const terminalData = {
       {stats.map((s) => (
         <div class="stat" data-reveal>
           <dt class="stat__label mono">{s.label[lang]}</dt>
-          <dd class="stat__value"><span data-counter={s.value}>{s.value}</span>{s.suffix}</dd>
+          <dd class="stat__value"><span data-counter={s.value}>{s.value}</span>{typeof s.suffix === "string" ? s.suffix : s.suffix[lang]}</dd>
         </div>
       ))}
     </dl>
@@ -212,9 +214,30 @@ const terminalData = {
     </div>
   </section>
 
+  <!-- ───────── CV ───────── -->
+  <section id="cv" class="docs wrap" aria-labelledby="cv-title">
+    <p class="label mono" data-reveal><span class="accent">05</span> — {t.docsLabel}</p>
+    <h2 id="cv-title" class="h2" data-reveal>{t.docsTitle}</h2>
+    <ul class="docs__list">
+      {t.docs.map((d) => (
+        <li data-reveal>
+          <a class="doc spot" href={documents[d.key as keyof typeof documents]} download data-cursor="download">
+            <span class="doc__sheet mono" aria-hidden="true">PDF</span>
+            <span class="doc__text">
+              <b class="doc__name">{d.name}</b>
+              <small class="doc__meta mono">{d.meta}</small>
+            </span>
+            <span class="doc__btn"><span class="visually-hidden">{t.download}</span><svg class="icon-dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {t.docsNote && <p class="docs__note" data-reveal>{t.docsNote}</p>}
+  </section>
+
   <!-- ───────── CONTACT ───────── -->
   <section tabindex="-1" id="contact" class="contact wrap">
-    <p class="label mono" data-reveal><span class="accent">05</span> — {t.contactLabel}</p>
+    <p class="label mono" data-reveal><span class="accent">06</span> — {t.contactLabel}</p>
     <h2 class="contact__title" data-split="words">{t.contactTitle}</h2>
     <div class="contact__mail" data-reveal>
       <a class="contact__email" href={`mailto:${person.email}`} data-magnetic data-cursor="write" dir="ltr">{person.email.split("@")[0]}@<wbr />{person.email.split("@")[1]}</a>

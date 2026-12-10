@@ -3,7 +3,7 @@ import type { Lang } from "./data/profile";
 export const ui = {
   en: {
     skip: "Skip to content",
-    nav: { work: "Work", about: "About", experience: "Experience", terminal: "Terminal", contact: "Contact" },
+    nav: { work: "Work", about: "About", experience: "Experience", terminal: "Terminal", cv: "CV", contact: "Contact" },
     other: { label: "عربي", href: "/ar/" },
     available: "Available for work",
     roles: ["Software Engineer", "Integration Engineer", "Full-stack Developer"],
@@ -26,6 +26,14 @@ export const ui = {
     builtWith: "Built with Astro, GSAP and Lenis. Set in Bricolage Grotesque and Geist.",
     visit: "Visit",
     top: "↑ Top",
+    docsLabel: "CV",
+    docsTitle: "For your files.",
+    docs: [
+      { key: "cv", name: "CV", meta: "2 pages · PDF · updated Nov 2026" },
+      { key: "letter", name: "Cover letter", meta: "1 page · PDF" },
+    ],
+    docsNote: "",
+    download: "Download",
     navLabel: "Primary",
     stackLabel: "Tools I use",
     termInput: "Terminal command",
@@ -38,7 +46,7 @@ export const ui = {
   },
   ar: {
     skip: "تخطَّ إلى المحتوى",
-    nav: { work: "الأعمال", about: "نبذة", experience: "الخبرة", terminal: "الطرفية", contact: "تواصل" },
+    nav: { work: "الأعمال", about: "نبذة", experience: "الخبرة", terminal: "الطرفية", cv: "السيرة الذاتية", contact: "تواصل" },
     other: { label: "EN", href: "/" },
     available: "متاح للعمل",
     roles: ["مهندس برمجيات", "مهندس تكامل أنظمة", "مطوّر متكامل"],
@@ -61,6 +69,14 @@ export const ui = {
     builtWith: "بُني بـ Astro وGSAP وLenis.",
     visit: "زيارة",
     top: "↑ للأعلى",
+    docsLabel: "السيرة الذاتية",
+    docsTitle: "نسخة للتحميل والطباعة.",
+    docs: [
+      { key: "cv", name: "السيرة الذاتية", meta: "صفحتان · PDF · محدّثة نوفمبر 2026" },
+      { key: "letter", name: "خطاب التقديم", meta: "صفحة واحدة · PDF" },
+    ],
+    docsNote: "الملفان باللغة الإنجليزية.",
+    download: "تنزيل",
     navLabel: "القائمة الرئيسية",
     stackLabel: "الأدوات التي أستخدمها",
     termInput: "أمر الطرفية",

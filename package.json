@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "docs": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=public/files/Mohammed-Al-Sulami-Cover-Letter.pdf \"file://$PWD/documents/cover-letter.html\""
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",

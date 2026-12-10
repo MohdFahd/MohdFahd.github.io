@@ -6,6 +6,7 @@ type Data = {
   name: string;
   email: string;
   links: Record<string, string>;
+  documents: { cv: string; letter: string };
   projects: { ref: string; name: string; year: string; stack: string[]; url?: string }[];
   experience: { period: string; role: string; org: string }[];
   stack: string[];
@@ -19,6 +20,7 @@ const strings = {
       ["experience", "where I've worked"],
       ["stack", "tools I use"],
       ["contact", "how to reach me"],
+      ["cv", "download my cv"],
       ["open <n>", "open project n"],
       ["hire", "the important one"],
       ["clear", "clear the screen"],
@@ -35,6 +37,7 @@ const strings = {
     notFound: (c: string) => `command not found: ${c}. type <span class="t-cmd">help</span>`,
     welcome: "welcome. this terminal is real, so type a command.",
     subject: "Found you through your site",
+    cv: "downloading Mohammed-Al-Sulami-CV.pdf …",
   },
   ar: {
     help: [
@@ -43,6 +46,7 @@ const strings = {
       ["experience", "أين عملت"],
       ["stack", "الأدوات التي أستخدمها"],
       ["contact", "طرق التواصل"],
+      ["cv", "نزّل سيرتي الذاتية"],
       ["open <n>", "افتح المشروع رقم n"],
       ["hire", "الأمر المهم"],
       ["clear", "امسح الشاشة"],
@@ -59,6 +63,7 @@ const strings = {
     notFound: (c: string) => `أمر غير معروف: ${c}. اكتب <span class="t-cmd">help</span>`,
     welcome: "أهلاً. هذه طرفية حقيقية، اكتب أمراً.",
     subject: "وصلت إليك من موقعك",
+    cv: "جارٍ تنزيل السيرة الذاتية …",
   },
 };
 
@@ -121,6 +126,11 @@ function init(root: HTMLElement) {
     hire() {
       print(`<span class="ok">✓</span> ${L.hire} ${link(mailto, data.email)}`);
       setTimeout(() => (location.href = mailto), 700);
+    },
+    cv() {
+      print(`${L.cv} ${link(data.documents.cv)}`);
+      const a = document.createElement("a");
+      a.href = data.documents.cv; a.download = ""; a.click();
     },
     sudo() { print(L.sudo, "t-dim"); },
     ls() { cmds.projects([]); },

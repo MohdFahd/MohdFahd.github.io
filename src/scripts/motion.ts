@@ -263,6 +263,7 @@ function run() {
 
 // cursor shows an icon, never a word, so it reads the same in both languages
 const cursorIcons: Record<string, string> = {
+  download: '<svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>',
   open: '<svg class="flip" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>',
   write: '<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3 7 9 6 9-6"/></svg>',
 };

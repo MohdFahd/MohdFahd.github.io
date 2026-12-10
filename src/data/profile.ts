@@ -1,5 +1,5 @@
 // Single source of truth for everything the site says about Moh'd.
-// Sources: old resume site (github.com/MohdFahd/MyResume), GitHub profile + repos.
+// Sources: CV v1.0.3 (public/files, file dated 2026-11-30), old resume site (QA start, Temmam/PlatForm details), GitHub profile + repos.
 // Anything marked TODO needs Moh'd's confirmation before launch — never invent facts.
 
 export type Lang = "en" | "ar";
@@ -14,10 +14,9 @@ export const person = {
     en: "I connect systems that were never built to talk to each other.",
     ar: "أربط أنظمة لم تُصمَّم أصلاً لتتحدث مع بعضها.",
   } as T,
-  // TODO: confirm — written from your fastn work and side projects.
   intro: {
-    en: "Software engineer at fastn.ai, where I work on the integration platform: workflows, event triggers, connections and the alerts that tell us when one of them breaks. I started there in QA, writing Karate and Playwright suites, and moved into building the platform itself. Outside work I build tools in English and Arabic — a customer-support bot for stores, a PDF toolkit that keeps files on your device, a bookkeeping app.",
-    ar: "مهندس برمجيات في fastn.ai، أعمل على منصة التكامل: سير العمل، ومحفّزات الأحداث، والاتصالات، والتنبيهات التي تخبرنا متى يتعطل أحدها. بدأت هناك في ضمان الجودة أكتب اختبارات Karate وPlaywright، ثم انتقلت إلى بناء المنصة نفسها. خارج العمل أبني أدوات بالعربية والإنجليزية: بوت خدمة عملاء للمتاجر، وأدوات PDF تُبقي ملفاتك على جهازك، وتطبيق دفتر حسابات.",
+    en: "Software engineer at fastn.ai, an AI integration platform. I build connectors for platforms like HubSpot, BigCommerce and Airtable, move customers from the old version of the platform to the new one, and debug production integrations from logs and traces, working directly with the customer's engineers. I started there in QA, and before that built full-stack and AI projects for clients.",
+    ar: "مهندس برمجيات في fastn.ai، منصة تكامل بالذكاء الاصطناعي. أبني موصّلات لمنصات مثل HubSpot وBigCommerce وAirtable، وأنقل العملاء من الإصدار القديم للمنصة إلى الجديد، وأتتبّع أعطال التكاملات في الإنتاج من السجلات، بالعمل مباشرة مع مهندسي العميل. بدأت هناك في ضمان الجودة، وقبلها بنيت مشاريع ويب كاملة (واجهة وخلفية) ومشاريع ذكاء اصطناعي لعملاء.",
   } as T,
   email: "mohammed.f.alsulami@gmail.com",
   links: {
@@ -43,10 +42,10 @@ export const components: Component[] = [
     ref: "U1",
     name: { en: "fastn integration platform", ar: "منصة التكامل في fastn" },
     summary: {
-      en: "Embedded integration infrastructure for SaaS. I work on workflows, event-trigger subscriptions, customer connections, migration tooling and production alerting.",
-      ar: "بنية تكامل مدمجة لمنتجات SaaS. أعمل على سير العمل، واشتراكات محفّزات الأحداث، واتصالات العملاء، وأدوات الترحيل، وتنبيهات الإنتاج.",
+      en: "AI integration platform. I build connectors (Cin7 Core, HubSpot, Akeneo, BigCommerce, Airtable), migrate customers from v1 to v2, and built an AI workflow builder and a voice-command feature that 10,000+ people use to create workflows in plain language.",
+      ar: "منصة تكامل بالذكاء الاصطناعي. أبني موصّلات (Cin7 Core وHubSpot وAkeneo وBigCommerce وAirtable)، وأنقل العملاء من الإصدار الأول إلى الثاني، وبنيت أداة لبناء سير العمل بالذكاء الاصطناعي وميزة أوامر صوتية يستخدمهما أكثر من 10 آلاف شخص.",
     },
-    stack: ["TypeScript", "React", "GraphQL", "Node.js"],
+    stack: ["REST", "GraphQL", "OAuth2", "PostgreSQL", "MCP"],
     year: "2024–",
     kind: "work",
     visual: "workflow",
@@ -165,12 +164,19 @@ export const stats = [
   { value: 2024, suffix: "", label: { en: "joined fastn.ai", ar: "انضممت إلى fastn.ai" } },
   { value: 50, suffix: "+", label: { en: "public repositories", ar: "مستودعاً عاماً" } },
   { value: 12, suffix: "", label: { en: "PDF tools, 10 in-browser", ar: "أداة PDF، 10 داخل المتصفح" } },
-  { value: 2, suffix: "", label: { en: "languages I ship in", ar: "لغتان أبني بهما" } },
+  { value: 10, suffix: { en: "k+", ar: " آلاف+" }, label: { en: "people use the AI workflow features I built", ar: "شخص يستخدمون ميزات سير العمل بالذكاء الاصطناعي التي بنيتها" } },
 ];
+
+// downloadable documents, served from public/files
+export const documents = {
+  cv: "/files/Mohammed-Al-Sulami-CV.pdf",
+  letter: "/files/Mohammed-Al-Sulami-Cover-Letter.pdf",
+};
 
 export const stack = [
   "TypeScript", "React", "Next.js", "Node.js", "NestJS", "GraphQL", "PostgreSQL", "MongoDB",
-  "Vue", "Nuxt", "Laravel", "Playwright", "Karate", "Docker", "Tailwind", "MCP",
+  "Vue", "Nuxt", "Laravel", "Playwright", "Karate", "Docker", "Kubernetes", "AWS", "Kafka",
+  "Temporal", "Supabase", "OAuth2", "Webhooks", "Tailwind", "MCP",
 ];
 
 export type Revision = {
@@ -187,35 +193,34 @@ export const revisions: Revision[] = [
   {
     rev: "D",
     period: "2024.08 –",
-    // TODO: confirm current title.
-    role: { en: "Software engineer", ar: "مهندس برمجيات" },
+    role: { en: "Software engineer, integrations & platform", ar: "مهندس برمجيات، التكاملات والمنصة" },
     org: "fastn.ai",
     url: "https://fastn.ai/",
     notes: {
-      en: "Started in QA: API automation with Karate, UI automation with Playwright. Moved to platform development — React and GraphQL first, then workflows, triggers, connections and alerting.",
-      ar: "بدأت في ضمان الجودة: أتمتة اختبارات API بـ Karate وواجهات المستخدم بـ Playwright. ثم انتقلت إلى تطوير المنصة: React وGraphQL أولاً، ثم سير العمل والمحفّزات والاتصالات والتنبيهات.",
+      en: "API connectors for Cin7 Core, HubSpot, Akeneo, BigCommerce and Airtable. v1 to v2 customer migrations with parity reviews and regression tests. Urgent production fixes for HP and Perigon. Slack failure alerting, a week-long load test on a high-volume webhook, and work on the UCL and MCP gateways. Started in QA with Karate and Playwright.",
+      ar: "موصّلات API لـ Cin7 Core وHubSpot وAkeneo وBigCommerce وAirtable. ترحيل العملاء من الإصدار الأول إلى الثاني مع مراجعة تطابق بين الإصدارين واختبارات انحدار. إصلاحات عاجلة في الإنتاج لـ HP وPerigon. تنبيهات الأعطال إلى Slack، واختبار حمل استمر أسبوعاً على webhook في الإنتاج يستقبل حجماً كبيراً من الطلبات، والعمل على بوابات UCL وMCP. بدأت في ضمان الجودة بـ Karate وPlaywright.",
     },
   },
   {
     rev: "C",
-    period: "2024.03",
-    role: { en: "Front-end intern", ar: "متدرب واجهات أمامية" },
-    org: "PlatForm",
+    period: "2024.03 – 2024.07",
+    role: { en: "Full-stack engineer", ar: "مهندس تطوير متكامل" },
+    org: "Platform.ye",
     url: "https://www.platform.ye/",
     notes: {
-      en: "Built several sites during the internship, including Ibest and an e-commerce front end in Nuxt.js.",
-      ar: "بنيت عدة مواقع خلال التدريب، منها Ibest وواجهة متجر إلكتروني بـ Nuxt.js.",
+      en: "UI animations and interactive pieces, and front-end performance work that cut page load times by an estimated 30%. Sites included Ibest and an e-commerce front end in Nuxt.js.",
+      ar: "تحريك الواجهات وعناصر تفاعلية، وتحسين أداء خفّض زمن تحميل الصفحات بنحو 30% بحسب التقدير. من المواقع: Ibest وواجهة متجر إلكتروني بـ Nuxt.js.",
     },
   },
   {
     rev: "B",
     period: "2024.01 – 2024.03",
-    role: { en: "Full-stack intern", ar: "متدرب تطوير متكامل" },
-    org: "Temmam",
+    role: { en: "Full-stack engineer", ar: "مهندس تطوير متكامل" },
+    org: "Temmam Light",
     url: "https://temmam.com/",
     notes: {
-      en: "Front end with Vue and Tailwind; back end with PHP and Laravel. Shipped two Laravel apps, one with Inertia and Vue.",
-      ar: "واجهات بـ Vue وTailwind، وخلفيات بـ PHP وLaravel. أنجزت تطبيقين بـ Laravel، أحدهما بـ Inertia وVue.",
+      en: "Back end in PHP, Laravel and Node.js; front end in Vue and Tailwind. Built two Laravel apps, one with Inertia and Vue.",
+      ar: "الخلفية بـ PHP وLaravel وNode.js، والواجهات بـ Vue وTailwind. بنيت تطبيقين بـ Laravel، أحدهما بـ Inertia وVue.",
     },
   },
   {
@@ -228,13 +233,23 @@ export const revisions: Revision[] = [
       ar: "أعمال إدارية واختبارات تحديد المستوى للطلاب الجدد.",
     },
   },
+  {
+    rev: "0",
+    period: "2022.09 –",
+    role: { en: "Freelance engineer", ar: "مهندس مستقل" },
+    org: "Self-employed",
+    url: "https://madar.services/",
+    notes: {
+      en: "Websites and web apps for clients, and AI workflows that raised user engagement by an estimated 15%.",
+      ar: "مواقع وتطبيقات ويب لعملاء، وسير عمل بالذكاء الاصطناعي رفع تفاعل المستخدمين بنحو 15% بحسب التقدير.",
+    },
+  },
 ];
 
 export const notes: T[] = [
   {
-    // TODO: confirm — old resume said "expected 2025".
-    en: "BSc Computer Science, Sana'a University, 2021–2025.",
-    ar: "بكالوريوس علوم الحاسوب، جامعة صنعاء، 2021–2025.",
+    en: "BSc Computer Science, Sana'a University, 2021–2025. Final grade 3.76.",
+    ar: "بكالوريوس علوم الحاسوب، جامعة صنعاء، 2021–2025. المعدل النهائي 3.76.",
   },
   {
     en: "Meta Front-End Developer Professional Certificate, 2022.",
