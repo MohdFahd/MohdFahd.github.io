@@ -13,7 +13,7 @@ const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document)
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
 
 /* ───────── clock + copy (always on) ───────── */
-const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Aden" });
+const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Cairo" });
 const tick = () => $$("[data-clock]").forEach((el) => (el.textContent = fmt.format(new Date())));
 tick(); setInterval(tick, 20_000);
 

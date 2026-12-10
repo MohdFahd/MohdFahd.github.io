@@ -1,5 +1,5 @@
 // Single source of truth for everything the site says about Moh'd.
-// Sources: CV v1.0.3 (public/files, file dated 2026-11-30), old resume site (QA start, Temmam/PlatForm details), GitHub profile + repos.
+// Sources: CV v1.0.5 (Europass, Dec 2026, public/files), old resume site (QA start, Temmam/PlatForm details), GitHub profile + repos.
 // Anything marked TODO needs Moh'd's confirmation before launch — never invent facts.
 
 export type Lang = "en" | "ar";
@@ -8,7 +8,7 @@ type T = { en: string; ar: string };
 export const person = {
   name: { en: "Moh'd Fahd Al-Sulami", ar: "محمد فهد السلمي" } as T,
   role: { en: "Software engineer", ar: "مهندس برمجيات" } as T,
-  location: { en: "Sana'a, Yemen", ar: "صنعاء، اليمن" } as T,
+  location: { en: "Cairo, Egypt", ar: "القاهرة، مصر" } as T,
   // TODO: confirm — draft thesis line, rewrite in your own words.
   statement: {
     en: "I connect systems that were never built to talk to each other.",
