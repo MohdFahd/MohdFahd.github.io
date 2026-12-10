@@ -181,7 +181,9 @@ const terminalData = {
         <li class={`tl ${i === 0 ? "tl--now" : ""}`} data-reveal>
           <span class="tl__node" aria-hidden="true"></span>
           <p class="tl__period mono" dir="ltr">{r.period}</p>
-          <h3 class="tl__role">{r.role[lang]} <span class="tl__org">@ {r.org}</span></h3>
+          <h3 class="tl__role">{r.role[lang]} <span class="tl__org">@ {r.url
+            ? <a href={r.url} target="_blank" rel="noopener" data-cursor="open">{r.org}<svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+            : r.org}</span></h3>
           <p class="tl__notes">{r.notes[lang]}</p>
         </li>
       ))}

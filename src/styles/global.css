@@ -311,6 +311,11 @@ html { scroll-padding-top: var(--s-9); }
 .tl__role { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin-top: var(--s-2); }
 :lang(ar) .tl__role { font-family: var(--font-ar); letter-spacing: 0; line-height: 1.4; }
 .tl__org { color: var(--accent); font-weight: 500; }
+.tl__org a { display: inline-flex; align-items: center; gap: var(--s-1); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: transparent; transition: text-decoration-color var(--dur-ui); }
+.tl__org a:hover, .tl__org a:focus-visible { text-decoration-color: currentColor; }
+.tl__org .icon-arrow { width: 0.55em; height: 0.55em; }
+.tl__org a:hover .icon-arrow, .tl__org a:focus-visible .icon-arrow { transform: translate(2px, -2px); }
+[dir="rtl"] .tl__org a:hover .icon-arrow, [dir="rtl"] .tl__org a:focus-visible .icon-arrow { transform: translate(-2px, -2px); }
 .tl__notes { color: var(--fg-2); margin-top: var(--s-3); max-width: 60ch; }
 .tl--now .tl__period::after { content: " ● now"; color: var(--ok); }
 :lang(ar) .tl--now .tl__period::after { content: " ● الآن"; }

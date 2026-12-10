@@ -178,6 +178,7 @@ export type Revision = {
   period: string;
   role: T;
   org: string;
+  url?: string;
   notes: T;
 };
 
@@ -189,6 +190,7 @@ export const revisions: Revision[] = [
     // TODO: confirm current title.
     role: { en: "Software engineer", ar: "مهندس برمجيات" },
     org: "fastn.ai",
+    url: "https://fastn.ai/",
     notes: {
       en: "Started in QA: API automation with Karate, UI automation with Playwright. Moved to platform development — React and GraphQL first, then workflows, triggers, connections and alerting.",
       ar: "بدأت في ضمان الجودة: أتمتة اختبارات API بـ Karate وواجهات المستخدم بـ Playwright. ثم انتقلت إلى تطوير المنصة: React وGraphQL أولاً، ثم سير العمل والمحفّزات والاتصالات والتنبيهات.",
@@ -199,6 +201,7 @@ export const revisions: Revision[] = [
     period: "2024.03",
     role: { en: "Front-end intern", ar: "متدرب واجهات أمامية" },
     org: "PlatForm",
+    url: "https://www.platform.ye/",
     notes: {
       en: "Built several sites during the internship, including Ibest and an e-commerce front end in Nuxt.js.",
       ar: "بنيت عدة مواقع خلال التدريب، منها Ibest وواجهة متجر إلكتروني بـ Nuxt.js.",
@@ -209,6 +212,7 @@ export const revisions: Revision[] = [
     period: "2024.01 – 2024.03",
     role: { en: "Full-stack intern", ar: "متدرب تطوير متكامل" },
     org: "Temmam",
+    url: "https://temmam.com/",
     notes: {
       en: "Front end with Vue and Tailwind; back end with PHP and Laravel. Shipped two Laravel apps, one with Inertia and Vue.",
       ar: "واجهات بـ Vue وTailwind، وخلفيات بـ PHP وLaravel. أنجزت تطبيقين بـ Laravel، أحدهما بـ Inertia وVue.",
