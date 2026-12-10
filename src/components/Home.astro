@@ -16,11 +16,11 @@ const lastName = rest.join(" ");
 
 const terminalData = {
   lang,
-  name: person.name.en,
+  name: person.name[lang],
   email: person.email,
   links: person.links,
-  projects: components.map((c) => ({ ref: c.ref, name: c.name.en, year: c.year, stack: c.stack, url: c.url })),
-  experience: revisions.map((r) => ({ period: r.period, role: r.role.en, org: r.org })),
+  projects: components.map((c) => ({ ref: c.ref, name: c.name[lang], year: c.year, stack: c.stack, url: c.url })),
+  experience: revisions.map((r) => ({ period: r.period, role: r.role[lang], org: r.org })),
   stack,
 };
 ---
@@ -29,10 +29,9 @@ const terminalData = {
 
 <div class="preloader" aria-hidden="true">
   <div class="preloader__term">
-    <p><span class="p">$</span> ssh moh'd@sanaa</p>
-    <p>connecting to github.com/MohdFahd <span class="ok">ok</span></p>
-    <p>loading projects [{components.length}] <span class="ok">ok</span></p>
-    <p>starting integration engine <span class="ok">ok</span></p>
+    {t.boot.map(([prompt, text, ok]) => (
+      <p>{prompt && <span class="p">{prompt}</span>}{text.replace("{n}", String(components.length))}{ok && <Fragment> <span class="ok">{ok}</span></Fragment>}</p>
+    ))}
   </div>
   <div class="preloader__count"><span data-count>0</span>%</div>
 </div>
@@ -41,7 +40,7 @@ const terminalData = {
   <a class="nav__logo" href={ar ? "/ar/" : "/"} aria-label={person.name[lang]} data-magnetic>
     <span>MFS</span><i></i>
   </a>
-  <nav class="nav__links" aria-label="Primary">
+  <nav class="nav__links" aria-label={t.navLabel}>
     <a href="#work" data-scramble>{t.nav.work}</a>
     <a href="#about" data-scramble>{t.nav.about}</a>
     <a href="#experience" data-scramble>{t.nav.experience}</a>
@@ -85,7 +84,7 @@ const terminalData = {
   </section>
 
   <!-- ───────── MARQUEE ───────── -->
-  <section class="marquee" aria-label="Stack">
+  <section class="marquee" aria-label={t.stackLabel}>
     <div class="marquee__row" data-marquee="1" dir="ltr">
       <div class="marquee__track">
         {[...stack, ...stack].map((s) => <span class="marquee__item">{s}<i>✦</i></span>)}
@@ -117,26 +116,36 @@ const terminalData = {
   <section tabindex="-1" id="work" class="work" aria-labelledby="work-title">
     <div class="work__pin" data-work-pin>
       <div class="work__head wrap">
-        <p class="label mono"><span class="accent">02</span> — {t.workLabel}</p>
-        <h2 id="work-title" class="h2">{t.workTitle}</h2>
-        <div class="work__progress" aria-hidden="true"><span data-work-progress></span></div>
+        <div class="work__title">
+          <p class="label mono"><span class="accent">02</span> — {t.workLabel}</p>
+          <h2 id="work-title" class="h2">{t.workTitle}</h2>
+        </div>
+        <div class="work__meta" aria-hidden="true">
+          <p class="work__count mono"><b data-work-index>01</b> <span>/ {String(featured.length).padStart(2, "0")}</span></p>
+          <div class="work__progress"><span data-work-progress></span></div>
+        </div>
       </div>
 
       <div class="work__track" data-work-track>
         {featured.map((c, i) => (
-          <article class="project spot" data-cursor="View">
+          <article class="project spot" aria-labelledby={`p-${c.ref}`}>
             <header class="project__head">
-              <p class="project__num mono"><span class="accent">{String(i + 1).padStart(2, "0")}</span> / {String(featured.length).padStart(2, "0")} · <span dir="ltr">{c.year}</span></p>
-              <h3 class="project__name">
-                {c.url ? <a href={c.url} target="_blank" rel="noopener">{c.name[lang]}<span class="arrow">↗</span></a> : c.name[lang]}
-              </h3>
+              <p class="project__num mono"><span class="accent">{String(i + 1).padStart(2, "0")}</span><span dir="ltr">{c.year}</span></p>
+              <h3 class="project__name" id={`p-${c.ref}`}>{c.name[lang]}</h3>
             </header>
             <div class="project__visual">
-              <ProjectVisual kind={c.visual!} lang={lang} title={`${c.name.en.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} />
+              <ProjectVisual kind={c.visual!} lang={lang} title={ar ? c.name.ar : c.name.en.toLowerCase().replace(/[^a-z0-9]+/g, "-")} />
             </div>
-            <div class="project__info">
+            <div class="project__body">
               <p class="project__summary">{c.summary[lang]}</p>
               <ul class="chips" dir="ltr">{c.stack.map((s) => <li>{s}</li>)}</ul>
+              {c.url && (
+                <a class="project__link" href={c.url} target="_blank" rel="noopener" data-cursor="open">
+                  <span>{t.visit}</span>
+                  <i class="project__link-icon"><svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></i>
+                  <span class="visually-hidden">{c.name[lang]}</span>
+                </a>
+              )}
             </div>
           </article>
         ))}
@@ -148,7 +157,7 @@ const terminalData = {
       <ul class="archive__list">
         {archive.map((c) => (
           <li class="archive__item" data-reveal>
-            <a href={c.url} target="_blank" rel="noopener" data-cursor="Open">
+            <a href={c.url} target="_blank" rel="noopener" data-cursor="open">
               <span class="archive__year mono" dir="ltr">{c.year}</span>
               <span class="archive__name">{c.name[lang]}</span>
               <span class="archive__stack mono" dir="ltr">{c.stack.join(" · ")}</span>
@@ -195,7 +204,7 @@ const terminalData = {
       <div class="term__out" data-term-out role="log" aria-live="polite"></div>
       <form class="term__line" data-term-form>
         <label class="mono" for="term-input"><span class="ok">guest</span>@mohd <span class="accent">~</span> $</label>
-        <input id="term-input" class="mono" data-term-input autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
+        <input id="term-input" class="mono" data-term-input autocomplete="off" spellcheck="false" autocapitalize="off" aria-label={t.termInput} />
       </form>
       <script type="application/json" data-term-data set:html={JSON.stringify(terminalData)} />
     </div>
@@ -206,7 +215,7 @@ const terminalData = {
     <p class="label mono" data-reveal><span class="accent">05</span> — {t.contactLabel}</p>
     <h2 class="contact__title" data-split="words">{t.contactTitle}</h2>
     <div class="contact__mail" data-reveal>
-      <a class="contact__email" href={`mailto:${person.email}`} data-magnetic data-cursor="Write" dir="ltr">{person.email.split("@")[0]}@<wbr />{person.email.split("@")[1]}</a>
+      <a class="contact__email" href={`mailto:${person.email}`} data-magnetic data-cursor="write" dir="ltr">{person.email.split("@")[0]}@<wbr />{person.email.split("@")[1]}</a>
       <button class="btn" type="button" data-copy={person.email} data-label-copied={t.copied}>{t.copy}</button>
     </div>
     <ul class="contact__links mono" data-reveal>
@@ -223,7 +232,7 @@ const terminalData = {
     <span>© 2026</span>
     <span>{t.localTime} <time data-clock dir="ltr">--:--</time></span>
     <span class="footer__built">{t.builtWith}</span>
-    <a href="#main">↑ Top</a>
+    <a href="#main">{t.top}</a>
   </div>
 </footer>
 

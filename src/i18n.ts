@@ -25,6 +25,16 @@ export const ui = {
     localTime: "Sana'a",
     builtWith: "Built with Astro, GSAP and Lenis. Set in Bricolage Grotesque and Geist.",
     visit: "Visit",
+    top: "↑ Top",
+    navLabel: "Primary",
+    stackLabel: "Tools I use",
+    termInput: "Terminal command",
+    boot: [
+      ["$", "ssh moh'd@sanaa"],
+      ["", "connecting to github.com/MohdFahd", "ok"],
+      ["", "loading projects [{n}]", "ok"],
+      ["", "starting integration engine", "ok"],
+    ],
   },
   ar: {
     skip: "تخطَّ إلى المحتوى",
@@ -50,5 +60,15 @@ export const ui = {
     localTime: "صنعاء",
     builtWith: "بُني بـ Astro وGSAP وLenis.",
     visit: "زيارة",
+    top: "↑ للأعلى",
+    navLabel: "القائمة الرئيسية",
+    stackLabel: "الأدوات التي أستخدمها",
+    termInput: "أمر الطرفية",
+    boot: [
+      ["$", "ssh moh'd@sanaa"],
+      ["", "جلب الملف الشخصي من GitHub", "تم"],
+      ["", "تحميل المشاريع [{n}]", "تم"],
+      ["", "تشغيل محرك التكامل", "تم"],
+    ],
   },
 } satisfies Record<Lang, unknown>;

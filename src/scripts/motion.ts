@@ -191,20 +191,25 @@ function run() {
     const pin = $("[data-work-pin]")!;
     const track = $("[data-work-track]")!;
     const bar = $("[data-work-progress]");
+    const counter = $("[data-work-index]");
+    const total = $$(".project", track).length;
     const distance = () => track.scrollWidth - window.innerWidth + parseFloat(getComputedStyle(track).paddingInlineStart || "0");
     const tween = gsap.to(track, {
       x: () => (rtl ? distance() : -distance()),
       ease: "none",
       scrollTrigger: {
         trigger: pin, start: "top top", end: () => `+=${distance()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true,
-        onUpdate: (s) => bar && gsap.set(bar, { scaleX: s.progress }),
+        onUpdate: (s) => {
+          if (bar) gsap.set(bar, { scaleX: s.progress });
+          if (counter) counter.textContent = String(Math.round(s.progress * (total - 1)) + 1).padStart(2, "0");
+        },
       },
     });
-    // each project tilts in as it enters the viewport horizontally
+    // the project in focus is full strength; the ones waiting off to the side sit back a little
     $$(".project", track).forEach((p) => {
-      gsap.from($(".project__visual", p), {
-        rotateY: rtl ? 12 : -12, scale: 0.92, autoAlpha: 0.4, ease: "none",
-        scrollTrigger: { trigger: p, containerAnimation: tween, start: rtl ? "right 0%" : "left 100%", end: rtl ? "right 60%" : "left 40%", scrub: true, horizontal: true },
+      gsap.fromTo(p, { opacity: 0.35, scale: 0.94 }, {
+        opacity: 1, scale: 1, ease: "none",
+        scrollTrigger: { trigger: p, containerAnimation: tween, start: rtl ? "right 10%" : "left 90%", end: rtl ? "right 55%" : "left 45%", scrub: true, horizontal: true },
       });
     });
     // keyboard: tabbing to an off-screen project scrolls the page to the point where it's in view,
@@ -256,6 +261,12 @@ function run() {
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }
 
+// cursor shows an icon, never a word, so it reads the same in both languages
+const cursorIcons: Record<string, string> = {
+  open: '<svg class="flip" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  write: '<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3 7 9 6 9-6"/></svg>',
+};
+
 function pointerFx() {
   document.documentElement.classList.add("has-cursor");
   const dot = $(".cursor__dot")!, ring = $(".cursor__ring")!, label = $(".cursor__label")!;
@@ -269,7 +280,7 @@ function pointerFx() {
     const link = t.closest("a, button, input");
     ring.classList.toggle("is-label", !!labelled);
     ring.classList.toggle("is-link", !!link && !labelled);
-    label.textContent = labelled?.dataset.cursor ?? "";
+    label.innerHTML = cursorIcons[labelled?.dataset.cursor ?? ""] ?? "";
   });
 
   // magnetic elements

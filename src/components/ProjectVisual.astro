@@ -1,66 +1,93 @@
 ---
 // Live mini-UIs for each featured project. Pure HTML/CSS animation, paused off-screen by .is-live.
+// Every visible word follows the page language; only real code (cURL / Karate) stays as code.
+// All figures are illustrative mock data, not real customer or Segel data.
 interface Props {
   kind: "workflow" | "chat" | "pdf" | "tryon" | "code" | "ledger";
   title: string;
   lang?: "en" | "ar";
 }
 const { kind, title, lang = "en" } = Astro.props;
-const ar = lang === "ar";
-// illustrative figures only, not real Segel data
-const ledger = ar
-  ? { head: ["البيان", "المبلغ"], rows: [["إيجار المحل", "-120,000"], ["مبيعات اليوم", "+340,500"], ["فاتورة كهرباء", "-18,200"], ["دفعة عميل", "+75,000"]], total: ["الرصيد", "277,300 ر.ي"] }
-  : { head: ["Item", "Amount"], rows: [["Shop rent", "-120,000"], ["Today's sales", "+340,500"], ["Electricity bill", "-18,200"], ["Customer payment", "+75,000"]], total: ["Balance", "277,300 YER"] };
+const dir = lang === "ar" ? "rtl" : "ltr";
+
+const copy = {
+  en: {
+    live: "live",
+    wf: {
+      nodes: [["Webhook", "POST /orders"], ["Transform", "map to contact"], ["CRM", "upsert"], ["Slack", "notify"]],
+      log: [["200", "Order received", "12ms"], ["200", "Data mapped", "4ms"], ["201", "Contact updated", "142ms"], ["200", "Slack notified", "88ms"]],
+    },
+    chat: { q: "Is my order #1042 shipped?", tool: "Tool call: get_order(1042)", a: "Yes, it left the warehouse today. It should arrive Thursday.", thanks: "Thanks 🙏" },
+    pdf: { files: ["invoice.pdf", "contract.pdf", "id-scan.pdf"], out: "merged.pdf", note: "0 bytes uploaded. It all runs in your browser." },
+    tryon: { a: "your photo", b: "rendered with Gemini" },
+    code: { in: "cURL request", out: "Karate test" },
+    ledger: {
+      head: ["Item", "Amount"],
+      rows: [["Shop rent", "-120,000"], ["Today's sales", "+340,500"], ["Electricity bill", "-18,200"], ["Customer payment", "+75,000"]],
+      total: ["Balance", "277,300 YER"],
+    },
+  },
+  ar: {
+    live: "مباشر",
+    wf: {
+      nodes: [["Webhook", "طلب جديد"], ["تحويل", "إلى جهة اتصال"], ["CRM", "تحديث"], ["Slack", "إشعار"]],
+      log: [["200", "استلام الطلب", "12ms"], ["200", "تحويل البيانات", "4ms"], ["201", "تحديث جهة الاتصال", "142ms"], ["200", "إرسال الإشعار", "88ms"]],
+    },
+    chat: { q: "هل شُحن طلبي رقم 1042؟", tool: "استدعاء أداة: get_order(1042)", a: "نعم، خرج من المستودع اليوم. يصلك يوم الخميس.", thanks: "شكراً 🙏" },
+    pdf: { files: ["فاتورة.pdf", "عقد.pdf", "هوية.pdf"], out: "مدمج.pdf", note: "رُفع 0 بايت. كل شيء يعمل في متصفحك." },
+    tryon: { a: "صورتك", b: "توليد بـ Gemini" },
+    code: { in: "طلب cURL", out: "اختبار Karate" },
+    ledger: {
+      head: ["البيان", "المبلغ"],
+      rows: [["إيجار المحل", "-120,000"], ["مبيعات اليوم", "+340,500"], ["فاتورة كهرباء", "-18,200"], ["دفعة عميل", "+75,000"]],
+      total: ["الرصيد", "277,300 ر.ي"],
+    },
+  },
+}[lang];
 ---
 
-<div class={`viz viz--${kind}`} aria-hidden="true">
-  <div class="viz__bar"><span class="viz__path">{title}</span><span class="viz__live"><i></i>live</span></div>
+<div class={`viz viz--${kind}`} aria-hidden="true" dir={dir} lang={lang}>
+  <div class="viz__bar"><span class="viz__path">{title}</span><span class="viz__live"><i></i>{copy.live}</span></div>
   <div class="viz__body">
     {kind === "workflow" && (
       <div class="wf">
         <div class="wf__row">
-          <div class="wf__node" style="--n:0"><b>Webhook</b><small>POST /orders</small></div>
-          <div class="wf__wire"><span /></div>
-          <div class="wf__node" style="--n:1"><b>Transform</b><small>map → contact</small></div>
-          <div class="wf__wire"><span /></div>
-          <div class="wf__node" style="--n:2"><b>CRM</b><small>upsert</small></div>
-          <div class="wf__wire"><span /></div>
-          <div class="wf__node" style="--n:3"><b>Slack</b><small>notify</small></div>
+          {copy.wf.nodes.map(([name, sub], i) => (
+            <Fragment>
+              {i > 0 && <div class="wf__wire"><span /></div>}
+              <div class="wf__node" style={`--n:${i}`}><b>{name}</b><small>{sub}</small></div>
+            </Fragment>
+          ))}
         </div>
         <ol class="wf__log">
-          <li><em>200</em> webhook.received <span>12ms</span></li>
-          <li><em>200</em> transform.ok <span>4ms</span></li>
-          <li><em>201</em> crm.contact.upsert <span>142ms</span></li>
-          <li><em>200</em> slack.chat.postMessage <span>88ms</span></li>
+          {copy.wf.log.map(([code, text, ms]) => <li><em>{code}</em> {text} <span dir="ltr">{ms}</span></li>)}
         </ol>
       </div>
     )}
 
     {kind === "chat" && (
-      <div class="chat" dir="ltr">
-        <p class="chat__msg chat__msg--in" style="--d:0">Is my order #1042 shipped?</p>
+      <div class="chat">
+        <p class="chat__msg chat__msg--in" style="--d:0">{copy.chat.q}</p>
         <p class="chat__typing" style="--d:1"><i /><i /><i /></p>
-        <p class="chat__tool" style="--d:2"><code>get_order(1042)</code> → postgres</p>
-        <p class="chat__msg chat__msg--out" style="--d:3">Yes — it left the warehouse today. Expected Thursday.</p>
-        <p class="chat__msg chat__msg--in" style="--d:4">شكراً 🙏</p>
+        <p class="chat__tool" style="--d:2">{copy.chat.tool}</p>
+        <p class="chat__msg chat__msg--out" style="--d:3">{copy.chat.a}</p>
+        <p class="chat__msg chat__msg--in" style="--d:4">{copy.chat.thanks}</p>
       </div>
     )}
 
     {kind === "pdf" && (
       <div class="pdf">
-        <div class="pdf__files">
-          <div class="pdf__file" style="--f:0"><b>PDF</b><span>invoice.pdf</span></div>
-          <div class="pdf__file" style="--f:1"><b>PDF</b><span>contract.pdf</span></div>
-          <div class="pdf__file" style="--f:2"><b>PDF</b><span>id-scan.pdf</span></div>
+        <div class="pdf__files" dir="ltr">
+          {copy.pdf.files.map((f, i) => <div class="pdf__file" style={`--f:${i}`}><b>PDF</b><span>{f}</span></div>)}
         </div>
-        <div class="pdf__out"><b>PDF</b><span>merged.pdf</span></div>
+        <div class="pdf__out" dir="ltr"><b>PDF</b><span>{copy.pdf.out}</span></div>
         <div class="pdf__bar"><span /></div>
-        <p class="pdf__note" dir="ltr">0 bytes uploaded — runs in your browser</p>
+        <p class="pdf__note">{copy.pdf.note}</p>
       </div>
     )}
 
     {kind === "tryon" && (
-      <div class="try">
+      <div class="try" dir="ltr">
         <svg class="try__fig" viewBox="0 0 200 220">
           <circle cx="100" cy="46" r="26" />
           <path d="M52 220 V128 Q52 92 100 92 Q148 92 148 128 V220 Z" class="try__shirt" />
@@ -73,19 +100,21 @@ const ledger = ar
           </svg>
         </div>
         <span class="try__handle" />
-        <span class="try__tag try__tag--a">photo.jpg</span>
-        <span class="try__tag try__tag--b">gemini → render</span>
+        <span class="try__tag try__tag--a" dir={dir}>{copy.tryon.a}</span>
+        <span class="try__tag try__tag--b" dir={dir}>{copy.tryon.b}</span>
       </div>
     )}
 
     {kind === "code" && (
-      <div class="code" dir="ltr">
-        <pre class="code__in"><span class="c-k">curl</span> -X POST \
+      <div class="code">
+        <p class="code__cap">{copy.code.in}</p>
+        <pre class="code__in" dir="ltr"><span class="c-k">curl</span> -X POST \
   https://api.shop.dev/orders \
   -H <span class="c-s">'Authorization: Bearer $T'</span> \
   -d <span class="c-s">{'{"sku":"A-12","qty":2}'}</span></pre>
         <div class="code__arrow">↓</div>
-        <pre class="code__out"><span style="--l:0"><span class="c-k">Feature:</span> orders</span>
+        <p class="code__cap">{copy.code.out}</p>
+        <pre class="code__out" dir="ltr"><span style="--l:0"><span class="c-k">Feature:</span> orders</span>
 <span style="--l:1">  <span class="c-k">Scenario:</span> create order</span>
 <span style="--l:2">    <span class="c-k">Given</span> url <span class="c-s">'https://api.shop.dev'</span></span>
 <span style="--l:3">    <span class="c-k">And</span> path <span class="c-s">'orders'</span></span>
@@ -96,12 +125,12 @@ const ledger = ar
     )}
 
     {kind === "ledger" && (
-      <div class="ledger" dir={ar ? "rtl" : "ltr"} lang={lang}>
-        <div class="ledger__head"><span>{ledger.head[0]}</span><span>{ledger.head[1]}</span></div>
-        {ledger.rows.map(([label, amt], i) => (
-          <div class="ledger__row" style={`--r:${i}`}><span>{label}</span><span class={amt.startsWith("-") ? "neg" : "pos"}>{amt}</span></div>
+      <div class="ledger">
+        <div class="ledger__head"><span>{copy.ledger.head[0]}</span><span>{copy.ledger.head[1]}</span></div>
+        {copy.ledger.rows.map(([label, amt], i) => (
+          <div class="ledger__row" style={`--r:${i}`}><span>{label}</span><span class={amt.startsWith("-") ? "neg" : "pos"} dir="ltr">{amt}</span></div>
         ))}
-        <div class="ledger__total"><span>{ledger.total[0]}</span><span>{ledger.total[1]}</span></div>
+        <div class="ledger__total"><span>{copy.ledger.total[0]}</span><span>{copy.ledger.total[1]}</span></div>
       </div>
     )}
   </div>
