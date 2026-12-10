@@ -3,8 +3,14 @@
 interface Props {
   kind: "workflow" | "chat" | "pdf" | "tryon" | "code" | "ledger";
   title: string;
+  lang?: "en" | "ar";
 }
-const { kind, title } = Astro.props;
+const { kind, title, lang = "en" } = Astro.props;
+const ar = lang === "ar";
+// illustrative figures only, not real Segel data
+const ledger = ar
+  ? { head: ["البيان", "المبلغ"], rows: [["إيجار المحل", "-120,000"], ["مبيعات اليوم", "+340,500"], ["فاتورة كهرباء", "-18,200"], ["دفعة عميل", "+75,000"]], total: ["الرصيد", "277,300 ر.ي"] }
+  : { head: ["Item", "Amount"], rows: [["Shop rent", "-120,000"], ["Today's sales", "+340,500"], ["Electricity bill", "-18,200"], ["Customer payment", "+75,000"]], total: ["Balance", "277,300 YER"] };
 ---
 
 <div class={`viz viz--${kind}`} aria-hidden="true">
@@ -31,7 +37,7 @@ const { kind, title } = Astro.props;
     )}
 
     {kind === "chat" && (
-      <div class="chat">
+      <div class="chat" dir="ltr">
         <p class="chat__msg chat__msg--in" style="--d:0">Is my order #1042 shipped?</p>
         <p class="chat__typing" style="--d:1"><i /><i /><i /></p>
         <p class="chat__tool" style="--d:2"><code>get_order(1042)</code> → postgres</p>
@@ -90,13 +96,12 @@ const { kind, title } = Astro.props;
     )}
 
     {kind === "ledger" && (
-      <div class="ledger" dir="rtl" lang="ar">
-        <div class="ledger__head"><span>البيان</span><span>المبلغ</span></div>
-        <div class="ledger__row" style="--r:0"><span>إيجار المحل</span><span class="neg">-120,000</span></div>
-        <div class="ledger__row" style="--r:1"><span>مبيعات اليوم</span><span class="pos">+340,500</span></div>
-        <div class="ledger__row" style="--r:2"><span>فاتورة كهرباء</span><span class="neg">-18,200</span></div>
-        <div class="ledger__row" style="--r:3"><span>دفعة عميل</span><span class="pos">+75,000</span></div>
-        <div class="ledger__total"><span>الرصيد</span><span>277,300 ر.ي</span></div>
+      <div class="ledger" dir={ar ? "rtl" : "ltr"} lang={lang}>
+        <div class="ledger__head"><span>{ledger.head[0]}</span><span>{ledger.head[1]}</span></div>
+        {ledger.rows.map(([label, amt], i) => (
+          <div class="ledger__row" style={`--r:${i}`}><span>{label}</span><span class={amt.startsWith("-") ? "neg" : "pos"}>{amt}</span></div>
+        ))}
+        <div class="ledger__total"><span>{ledger.total[0]}</span><span>{ledger.total[1]}</span></div>
       </div>
     )}
   </div>

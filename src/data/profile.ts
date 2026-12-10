@@ -78,7 +78,7 @@ export const components: Component[] = [
   },
   {
     ref: "U4",
-    name: { en: "Segel — سجل", ar: "سجل" },
+    name: { en: "Segel", ar: "سجل" },
     // TODO: confirm — only "financial ledger" is known; add what it does and who uses it.
     summary: {
       en: "A bookkeeping ledger, designed Arabic-first.",

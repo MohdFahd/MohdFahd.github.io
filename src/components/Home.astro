@@ -125,14 +125,16 @@ const terminalData = {
       <div class="work__track" data-work-track>
         {featured.map((c, i) => (
           <article class="project spot" data-cursor="View">
-            <div class="project__visual">
-              <ProjectVisual kind={c.visual!} title={`${c.name.en.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} />
-            </div>
-            <div class="project__info">
+            <header class="project__head">
               <p class="project__num mono"><span class="accent">{String(i + 1).padStart(2, "0")}</span> / {String(featured.length).padStart(2, "0")} · <span dir="ltr">{c.year}</span></p>
               <h3 class="project__name">
                 {c.url ? <a href={c.url} target="_blank" rel="noopener">{c.name[lang]}<span class="arrow">↗</span></a> : c.name[lang]}
               </h3>
+            </header>
+            <div class="project__visual">
+              <ProjectVisual kind={c.visual!} lang={lang} title={`${c.name.en.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} />
+            </div>
+            <div class="project__info">
               <p class="project__summary">{c.summary[lang]}</p>
               <ul class="chips" dir="ltr">{c.stack.map((s) => <li>{s}</li>)}</ul>
             </div>
